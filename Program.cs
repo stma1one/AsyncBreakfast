@@ -1,51 +1,33 @@
 using System;
-using System.Threading;
+using System.Threading.Tasks;
 
 class Kitchen
 {
-    static void Main()
+    static async Task Main()
     {
-        MakeNoamBreakfast();
+        await MakeToast();
+        await MakeMilk();
+        await MakePastry();
     }
 
-    public static void MakeNoamBreakfast()
+    static async Task MakeToast()
     {
-        PrepareIngredients();
-        Toast toast = MakeToast();
-        Coffee coffee = PrepareDrink();
+        Console.WriteLine("Toast: start");
+        await Task.Delay(3000);
+        Console.WriteLine("Toast: done");
     }
 
-    static void PrepareIngredients()
+    static async Task MakeMilk()
     {
-        Console.WriteLine("ingredients started");
-        Thread.Sleep(2000);
-        Console.WriteLine("ingredients ready");
+        Console.WriteLine("Milk: start");
+        await Task.Delay(1000);
+        Console.WriteLine("Milk: done");
     }
 
-    static Toast MakeToast()
+    static async Task MakePastry()
     {
-        Console.WriteLine("toast started");
-        Thread.Sleep(3000);
-        Console.WriteLine("toast ready");
-        return new Toast();
-    }
-
-    static void HeatWater()
-    {
-        Console.WriteLine("water started");
-        Thread.Sleep(2000);
-        Console.WriteLine("water ready");
-    }
-
-    static Coffee PrepareDrink()
-    {
-        HeatWater();
-        Console.WriteLine("drink started");
-        Thread.Sleep(1000);
-        Console.WriteLine("drink ready");
-        return new Coffee();
+        Console.WriteLine("Pastry: start");
+        await Task.Delay(2000);
+        Console.WriteLine("Pastry: done");
     }
 }
-
-class Toast { }
-class Coffee { }
