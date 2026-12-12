@@ -1,33 +1,69 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 class Kitchen
 {
     static async Task Main()
     {
-        await MakeToast();
-        await MakeMilk();
-        await MakePastry();
+        await NoamBreakfast();
     }
 
-    static async Task MakeToast()
+    static async Task NoamBreakfast()
     {
-        Console.WriteLine("Toast: start");
-        await Task.Delay(3000);
-        Console.WriteLine("Toast: done");
+        Task<Meal> toastTask = new Toast().Make();
+        Task<Meal> milkTask = new Milk().Make();
+        Task<Meal> pastryTask = new Pastry().Make();
+
+        List<Task<Meal>> mealTasks = new List<Task<Meal>>();
+        mealTasks.Add(toastTask);
+        mealTasks.Add(milkTask);
+        mealTasks.Add(pastryTask);
+
+        Meal[] meals = await Task.WhenAll(mealTasks);
+        foreach (Meal meal in meals)
+        {
+            Console.WriteLine(meal.Name + " on the plate");
+        }
+
+        Console.WriteLine("breakfast ready");
+    }
+}
+
+class Meal
+{
+    public string Name { get; }
+    public int PrepMs { get; }
+    private bool isReady;
+
+    public Meal(string name, int prepMs)
+    {
+        Name = name;
+        PrepMs = prepMs;
+        isReady = false;
     }
 
-    static async Task MakeMilk()
+    public virtual async Task<Meal> Make()
     {
-        Console.WriteLine("Milk: start");
-        await Task.Delay(1000);
-        Console.WriteLine("Milk: done");
+        Console.WriteLine(Name + ": start");
+        await Task.Delay(PrepMs);
+        Console.WriteLine(Name + ": done");
+        isReady = true;
+        return this;
     }
+}
 
-    static async Task MakePastry()
-    {
-        Console.WriteLine("Pastry: start");
-        await Task.Delay(2000);
-        Console.WriteLine("Pastry: done");
-    }
+class Toast : Meal
+{
+    public Toast() : base("Toast", 3000) { }
+}
+
+class Milk : Meal
+{
+    public Milk() : base("Milk", 1000) { }
+}
+
+class Pastry : Meal
+{
+    public Pastry() : base("Pastry", 2000) { }
 }

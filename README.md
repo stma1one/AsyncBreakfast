@@ -12,7 +12,7 @@
 
 הקוד בכל ענף שוחזר מהסרטונים הסופיים של הסדרה.
 
-**הענף הזה (episode-3):** נקודת הפתיחה של פרק 3. שלוש פעולות async כמעט זהות — MakeToast, MakeMilk ו-MakePastry — כפי שמוצגות בתחילת הפרק. במהלך הפרק מארגנים אותן מחדש סביב מחלקת הבסיס Meal.
+**הענף הזה (episode-4):** נקודת הפתיחה של פרק 4 — הקוד בדיוק כפי שהסתיים בפרק 3: מחלקת הבסיס Meal, המנות Toast/Milk/Pastry, ו-NoamBreakfast עם WhenAll. במהלך הפרק מוסיפים CancellationTokenSource ו-CancellationToken.
 
 ## הרצה
 
