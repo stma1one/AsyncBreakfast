@@ -1,2 +1,13 @@
 bin/
 obj/
+*.vsidx
+*.wsuo
+/.vs/AsyncBreakfast/v18/DocumentLayout.backup.json
+/.vs/AsyncBreakfast/v18/DocumentLayout.json
+*.v2
+/.vs/AsyncBreakfast.slnx/v18/DocumentLayout.backup.json
+/.vs/AsyncBreakfast.slnx/v18/DocumentLayout.json
+*.sqlite
+/.vs/VSWorkspaceState.json
+*.sqlite-journal
+*.suo
