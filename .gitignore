@@ -1,2 +1,10 @@
 bin/
 obj/
+*.json
+/.vs/AsyncBreakfast.slnx/FileContentIndex/c6ab8f4a-d1c1-4c0e-b268-7fe4260964cb.vsidx
+*.vsidx
+*.sqlite-journal
+*.sqlite
+*.suo
+*.v2
+*.wsuo
